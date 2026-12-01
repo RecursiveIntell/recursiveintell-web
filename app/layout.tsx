@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./business.css";
 import "./studio.css";
+import "./editorial.css";
 import { SiteEffects } from "./components/SiteEffects";
 import { site } from "./config/site";
 
@@ -14,7 +15,7 @@ const geistMono = Geist_Mono({
 
 // The site is permanently dark-first; browser UI and native controls match its canvas.
 export const viewport: Viewport = {
-  themeColor: "#090c12",
+  themeColor: "#100e16",
   colorScheme: "dark",
 };
 

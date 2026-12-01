@@ -1,250 +1,118 @@
-import { pageMetadata } from "./lib/page-metadata";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { StudioHeader, StudioFooter } from "./components/StudioChrome";
-import {
-  SelectedProjects,
-  StudioCTA,
-  ApertureArtwork,
-} from "./components/Studio";
+import { nvidiaContribution, nvidiaProxyContribution } from "./data/achievements";
+import { pageMetadata } from "./lib/page-metadata";
 import { contact, site } from "./config/site";
-import { Achievements } from "./components/Achievements";
-import { serviceOffers } from "./data/services";
+import styles from "./home.module.css";
 
 export const metadata: Metadata = pageMetadata("/", {
-  title: { absolute: "RecursiveIntell | Independent AI Systems Engineering" },
+  title: { absolute: "RecursiveIntell | Josh Stevenson, AI Systems Engineer" },
   description: site.description,
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: "AI systems. Built to be understood.",
-    description: site.description,
-    url: "/",
-    siteName: site.name,
-    type: "website",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "RecursiveIntell independent AI systems engineering",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "RecursiveIntell | AI Systems Engineering",
-    description: site.description,
-    images: ["/opengraph-image"],
-  },
+  openGraph: { title: "AI you can look inside. | RecursiveIntell" },
 });
+
 const identity = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "WebSite",
-      name: site.name,
-      url: site.url,
-      description: site.description,
-    },
-    {
-      "@type": "Person",
-      name: contact.name,
-      jobTitle: contact.role,
-      url: site.url + "/josh",
-      email: contact.email,
-      sameAs: [
-        "https://github.com/RecursiveIntell",
-        "https://x.com/RecursiveIntell",
-      ],
-    },
-    {
-      "@type": "Organization",
-      name: site.name,
-      url: site.url,
-      founder: { "@type": "Person", name: contact.name },
-      description:
-        "Founder-led applied R&D studio and public engineering portfolio.",
-    },
+    { "@type": "WebSite", name: site.name, url: site.url, description: site.description },
+    { "@type": "Person", name: contact.name, jobTitle: contact.role, url: `${site.url}/josh`, email: contact.email, sameAs: ["https://github.com/RecursiveIntell", "https://x.com/RecursiveIntell"] },
+    { "@type": "Organization", name: site.name, url: site.url, founder: { "@type": "Person", name: contact.name } },
   ],
 };
 
+const work = [
+  { index: "01", type: "UPSTREAM / NVIDIA PAIR", title: "Make a trust change mean something.", body: "Notify peers only after a new endorsement is saved. Test what happens when the write fails or the endorsement already exists.", href: nvidiaContribution.pullRequest, action: `Merged PR #62 · ${nvidiaContribution.dateLabel}` },
+  { index: "02", type: "RUNTIME / ARES", title: "Keep a working release within reach.", body: "Separate the active agent runtime from the development checkout, so a candidate can be staged before the selected release changes.", href: "/work/ares-runtime-case", action: "Read the runtime case study" },
+  { index: "03", type: "RETRIEVAL / SEMANTIC MEMORY", title: "Keep the source attached to the answer.", body: "Store records in SQLite, leave indexes rebuildable, and distinguish what the search did from whether the retrieved claim is true.", href: "/proof", action: "Explore the retrieval demonstration" },
+];
+
+function Arrow({ external = false }: { external?: boolean }) {
+  return <span aria-hidden="true">{external ? "↗" : "→"}</span>;
+}
+
 export default function Home() {
   return (
-    <main className="studio-page studio-home">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(identity) }}
-      />
+    <main className="studio-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(identity) }} />
       <StudioHeader />
-      <div className="studio-workshop-entry"><Link href="/workshop"><span>CIRCUIT WORKSHOP</span> ESP32 projects. Printable parts. Something worth making. <strong>Explore the builds ↗</strong></Link></div>
-      <div className="studio-hero-stage">
-        <section className="studio-hero studio-shell">
-          <div className="studio-hero-copy">
-            <p className="studio-eyebrow">
-              <span className="studio-dot" /> JOSH STEVENSON / AI SYSTEMS
-              ENGINEER
-            </p>
-            <h1>
-              AI systems.
-              <br />
-              Built to be
-              <br />
-              <em>understood.</em>
-            </h1>
-            <p className="studio-lede">
-              I build agent runtimes, durable memory, and local AI
-              infrastructure. Open source. Clear boundaries. Evidence you can
-              inspect.
-            </p>
-            <div className="studio-actions">
-              <Link className="studio-button primary" href="/work">
-                Explore the work <span>↗</span>
-              </Link>
-              <Link className="studio-text-link" href="/contact">
-                Work with me <span>→</span>
-              </Link>
-              <a
-                className="studio-text-link"
-                href="https://www.recursiveintell.com/game/claw"
-              >
-                Play the OpenAI RPG <span>↗</span>
-              </a>
+      <div className={styles.home}>
+        <section className={`${styles.shell} ${styles.hero}`} aria-labelledby="home-title">
+          <div className={styles.copy}>
+            <p className={styles.kicker}><i /> INDEPENDENT AI SYSTEMS ENGINEERING</p>
+            <h1 id="home-title">AI you can<br /><em>look inside.</em></h1>
+            <p className={styles.lede}>I’m <Link href="/josh">Josh Stevenson</Link>. I build open-source agent runtimes and local memory tools for inspecting what ran, what changed, and where the answer came from.</p>
+            <div className={styles.actions}>
+              <Link href="/work" className={styles.primary}>Explore my work <Arrow /></Link>
+              <Link href="/contact" className={styles.secondary}>Get in touch <Arrow external /></Link>
             </div>
-            <a
-              className="studio-contributor"
-              href="/evidence#nvidia-pair-62"
-              >
-              <span aria-hidden="true">↗</span> Two merged NVIDIA PAIR PRs{" "}
-              <span className="contributor-detail">
-                Merged upstream · September &amp; October 2026
-              </span>
-            </a>
           </div>
-          <ApertureArtwork />
-          <div className="studio-hero-bottom">
-            <span>RUST / PYTHON / TYPESCRIPT</span>
-            <span>ALBERTVILLE, AL · REMOTE U.S.</span>
-            <a href="#selected-work">SCROLL TO EXPLORE ↓</a>
+          <figure className={styles.figure}>
+            <div className={styles.figureHead}><span>RI / STUDIO OBJECT 01</span><span aria-hidden="true">✧</span></div>
+            <div className={styles.image}><Image src="/brand/recursive-aperture-sculpture.png" alt="" fill sizes="(max-width: 760px) 91vw, (max-width: 1300px) 43vw, 540px" preload /></div>
+            <figcaption><span>RECURSIVE APERTURE</span><span>CONCEPT ART</span></figcaption>
+          </figure>
+        </section>
+        <div className={`${styles.shell} ${styles.strip}`}>
+          <Link href="/evidence#nvidia-pair-62" className={styles.signal}><i /> Two merged NVIDIA PAIR PRs <Arrow /></Link>
+          <span>RUST / PYTHON / TYPESCRIPT</span><span>ALBERTVILLE, AL · REMOTE U.S.</span>
+        </div>
+        <section className={`${styles.shell} ${styles.section}`} aria-labelledby="systems-title">
+          <header className={styles.sectionHeading}>
+            <div><p className={styles.kicker}>01 / OPEN-SOURCE SYSTEMS</p><h2 id="systems-title">What I’m building.</h2></div>
+            <Link className={styles.textLink} href="/systems">Map the stack <Arrow /></Link>
+          </header>
+          <div className={styles.productGrid}>
+            <Link href="/ares" className={`${styles.product} ${styles.ares}`}>
+              <div className={styles.productTop}><span>01 / AGENT EXECUTION</span><Arrow external /></div>
+              <svg className={styles.productArt} viewBox="0 0 410 142" aria-hidden="true" fill="none">
+                <rect x="23" y="20" width="364" height="102" rx="10" /><path d="M23 46h364 M122 46v76 M50 63h43 M50 81h30 M50 99h45 M147 68h212 M147 86h155 M147 104h177" />
+                <circle cx="41" cy="33" r="2"/><circle cx="51" cy="33" r="2"/><circle cx="61" cy="33" r="2"/>
+                <path className={styles.artAccent} d="m148 63 7 5-7 5m9 31h35" />
+              </svg>
+              <h3>Ares</h3><p>A Hermes-compatible agent workbench with managed releases, rollback, and tools you can inspect.</p>
+              <div className={styles.productFoot}><span>Explore Ares</span><Arrow /></div>
+            </Link>
+            <Link href="/mnemes" className={`${styles.product} ${styles.mnemes}`}>
+              <div className={styles.productTop}><span>02 / DURABLE MEMORY</span><Arrow external /></div>
+              <svg className={styles.productArt} viewBox="0 0 410 142" aria-hidden="true" fill="none">
+                <path d="M35 71h340 M205 15v113 M86 41h238 M86 101h238" strokeDasharray="3 5" />
+                <path d="m205 20 105 36-105 36L100 56z M100 73l105 36 105-36 M100 90l105 36 105-36" />
+                <circle cx="205" cy="56" r="10" className={styles.artAccent}/><path d="M205 56l-66-24M205 56l65 23" className={styles.artAccent}/><circle cx="139" cy="32" r="4"/><circle cx="270" cy="79" r="4"/>
+              </svg>
+              <h3>Mnemes</h3><p>Self-hosted memory for agents, with durable project records and source history.</p>
+              <div className={styles.productFoot}><span>Explore Mnemes</span><Arrow /></div>
+            </Link>
           </div>
         </section>
+        <section className={`${styles.shell} ${styles.section}`} aria-labelledby="work-title">
+          <header className={styles.sectionHeading}>
+            <div><p className={styles.kicker}>02 / SELECTED ENGINEERING</p><h2 id="work-title">Read the work.</h2></div>
+            <Link className={styles.textLink} href="/evidence">Browse engineering evidence <Arrow /></Link>
+          </header>
+          <div className={styles.workList}>
+            {work.map(item => <article className={styles.workRow} key={item.index}>
+              <span className={styles.rowIndex}>{item.index}</span>
+              <div><p className={styles.kicker}>{item.type}</p><h3>{item.title}</h3></div>
+              <div><p>{item.body}</p><a href={item.href}>{item.action} <Arrow external={item.href.startsWith("https:")} /></a></div>
+            </article>)}
+          </div>
+          <p className={styles.proofNote}>Also merged upstream: <a href={nvidiaProxyContribution.pullRequest}>NVIDIA PAIR #139 <Arrow external /></a>, a test-only regression improvement. The contributions do not imply affiliation with NVIDIA.</p>
+        </section>
+        <section className={`${styles.shell} ${styles.extras}`} aria-label="More from RecursiveIntell">
+          <Link href="/portfolio"><span>THE LIBRARY</span><strong>Repositories &amp; Rust crates <Arrow /></strong><p>Browse the public engineering catalog.</p></Link>
+          <Link href="/workshop"><span>CIRCUIT WORKSHOP</span><strong>Hardware worth building <Arrow /></strong><p>Explore the public maker catalog and build guides.</p></Link>
+          <a href="https://www.recursiveintell.com/game/claw"><span>PLAYABLE EXPERIMENT</span><strong>Play the OpenAI RPG <Arrow external /></strong><p>An action RPG from RecursiveIntell.</p></a>
+        </section>
+        <section className={`${styles.shell} ${styles.closing}`} aria-labelledby="contact-title">
+          <p className={styles.kicker}>03 / WORK WITH ME</p>
+          <h2 id="contact-title">What are you<br /><em>trying to build?</em></h2>
+          <p>I’m open to engineering roles and focused consulting on agent infrastructure, developer tools, and local AI. Tell me what you’re working on and where it’s getting stuck.</p>
+          <div className={styles.actions}><Link href="/contact" className={styles.primary}>Start a conversation <Arrow external /></Link><Link className={styles.secondary} href="/services">See consulting options <Arrow /></Link></div>
+        </section>
       </div>
-      <Achievements />
-      <section className="studio-section studio-shell" id="selected-work">
-        <div className="studio-section-heading">
-          <div>
-            <p className="studio-eyebrow">01 / SELECTED ENGINEERING</p>
-            <h2>
-              The systems
-              <br />
-              <em>behind the work.</em>
-            </h2>
-          </div>
-          <p>
-            Three connected areas of work: agent execution, persistent memory,
-            and evidence. Every project links to source and names its current
-            scope.
-          </p>
-        </div>
-        <SelectedProjects />
-        <div className="studio-section-tail">
-          <Link className="studio-text-link" href="/work">
-            All selected work <span>↗</span>
-          </Link>
-          <Link className="studio-text-link" href="/evidence">
-            Verified engineering evidence <span>↗</span>
-          </Link>
-          <Link className="studio-text-link" href="/changes">
-            Engineering changes <span>↗</span>
-          </Link>
-          <Link className="studio-text-link" href="/ares">
-            Ares capability map <span>↗</span>
-          </Link>
-          <Link className="studio-text-link" href="/systems">
-            Systems architecture and evidence boundaries <span>↗</span>
-          </Link>
-          <Link className="studio-text-link" href="/portfolio">
-            Explore the repository library <span>↗</span>
-          </Link>
-        </div>
-      </section>
-      <section className="studio-feature">
-        <div className="studio-shell studio-feature-grid">
-          <div>
-            <p className="studio-eyebrow">02 / THE MEMORY SYSTEM</p>
-            <h2>
-              Meet
-              <br />
-              <em>Mnemes.</em>
-            </h2>
-            <p>
-              A personal, self-hosted agent memory server. Keep durable context,
-              source history, and device ownership close to the system that uses
-              them.
-            </p>
-            <Link className="studio-button light" href="/mnemes">
-              Explore Mnemes <span>↗</span>
-            </Link>
-            <p className="studio-fine">
-              Public software and research. Hardware deployment and production
-              fitness have their own evidence requirements.
-            </p>
-          </div>
-          <div
-            className="memory-art"
-            aria-label="Mnemes concepts: capture, retain, retrieve"
-          >
-            <div>
-              <span>01 / CAPTURE</span>
-              <strong>A conversation.</strong>
-              <small>Keep the source.</small>
-            </div>
-            <div>
-              <span>02 / RETAIN</span>
-              <strong>A memory.</strong>
-              <small>Preserve the history.</small>
-            </div>
-            <div>
-              <span>03 / RETRIEVE</span>
-              <strong>Useful context.</strong>
-              <small>Return to the evidence.</small>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="studio-section studio-shell">
-        <div className="studio-section-heading">
-          <div>
-            <p className="studio-eyebrow">03 / WORK WITH ME</p>
-            <h2>
-              A practical start.
-              <br />
-              <em>A clear result.</em>
-            </h2>
-          </div>
-          <p>
-            Bring a repeated workflow, a knowledge problem, or an agent system
-            that needs a more reliable foundation. We’ll define a focused
-            engagement.
-          </p>
-        </div>
-        <div className="studio-services-preview">
-          {serviceOffers.map((offer) => (
-            <Link key={offer.number} href={`/services#offer-${offer.number}`}>
-              <span className="studio-eyebrow">
-                {offer.number} / {offer.kind}
-              </span>
-              <h3>
-                {offer.name}
-                <span aria-hidden="true">↗</span>
-              </h3>
-              <p>{offer.bestFit}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-      <StudioCTA />
       <StudioFooter />
     </main>
   );
 }
-

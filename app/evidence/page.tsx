@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "../lib/page-metadata";
 import { StudioHeader, StudioFooter } from "../components/StudioChrome";
 import { StudioIntro, StudioCTA } from "../components/Studio";
-import { publicEvidence } from "../data/public-evidence";
+import { EvidenceIndex } from "./EvidenceIndex";
 
 export const metadata: Metadata = pageMetadata("/evidence", {
   title: "Engineering evidence",
@@ -17,23 +17,10 @@ export default function EvidencePage() {
       <StudioIntro label="EVIDENCE / PUBLIC SOURCE" title="Show the source." accent="Keep the boundary." body="Selected, independently inspectable public records. A merged PR, a test result, a demonstration, and an installed production system are different kinds of evidence. This page does not execute a live agent." />
       <section className="studio-section studio-shell" aria-labelledby="evidence-records">
         <div className="studio-section-heading">
-          <div><p className="studio-eyebrow">01 / VERIFIED REFERENCES</p><h2 id="evidence-records">What changed.<br /><em>What it proves.</em></h2></div>
-          <p>Each record identifies its source, acceptance state and remaining gap. Independent coverage, historical reviews and merged changes are deliberately distinct. A public repository description does not become evidence of customer adoption or universal correctness.</p>
+          <div><p className="studio-eyebrow">01 / THE PUBLIC RECORD</p><h2 id="evidence-records">Work on <em>the record.</em></h2></div>
+          <p>Find the original pull request, review, or article. Open the scope note to see what each record establishes and what it leaves open.</p>
         </div>
-        <div className="ri-architecture-grid">
-          {publicEvidence.map((item) => (
-            <article className="ri-architecture-card" key={item.id} id={item.id}>
-              <p className="studio-eyebrow">{item.dateLabel} / {item.category}</p>
-              <h3>{item.title}</h3>
-              <p><strong>State:</strong> {item.status}</p>
-              <p>{item.summary}</p>
-              <div><strong>Claim boundary</strong><p>{item.boundary}</p></div>
-              <a className="studio-text-link" href={item.source} target="_blank" rel="noreferrer">{item.sourceLabel} ↗</a>
-              {item.supportingSource && <a className="studio-text-link" href={item.supportingSource} target="_blank" rel="noreferrer">{item.supportingLabel} ↗</a>}
-              {item.revision && <small>Reviewed or merged revision: <code>{item.revision.slice(0, 12)}</code></small>}
-            </article>
-          ))}
-        </div>
+        <EvidenceIndex />
       </section>
       <section className="studio-section studio-shell" aria-labelledby="classification-research">
         <div className="studio-section-heading">

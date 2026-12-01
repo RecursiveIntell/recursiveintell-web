@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "../lib/page-metadata";
 import { StudioHeader, StudioFooter } from "../components/StudioChrome";
-import { StudioIntro, StudioCTA } from "../components/Studio";
+import { StudioCTA } from "../components/Studio";
 
 export const metadata: Metadata = pageMetadata("/ares", {
   title: "Ares agent workbench",
@@ -23,11 +23,31 @@ export default function AresPage() {
   return (
     <main className="studio-page">
       <StudioHeader />
-      <StudioIntro label="ARES / HERMES-COMPATIBLE AGENT" title="An agent workbench." accent="With accountable execution." body="Ares is an independent RecursiveIntell downstream distribution of Hermes Agent, not an official Nous Research product. Its contribution is the operator-owned control plane and source-linked contracts around familiar agent capabilities. Source reviewed November 16, 2026; installed behavior requires separate evidence." />
+      <section className="studio-shell ri-product-hero" aria-labelledby="ares-title">
+        <div>
+          <p className="studio-eyebrow">01 / ARES AGENT WORKBENCH</p>
+          <h1 id="ares-title">Run agents.<br /><em>Know what ran.</em></h1>
+          <p className="product-lede">A Hermes-compatible agent workbench with managed releases, rollback, and a separate runtime home.</p>
+          <div className="studio-actions">
+            <Link href="/install" className="studio-button primary">Installation guide <span aria-hidden="true">→</span></Link>
+            <a href="https://github.com/RecursiveIntell/Ares" className="studio-text-link">Read the source <span aria-hidden="true">↗</span></a>
+          </div>
+          <p className="product-boundary">Ares is an independent RecursiveIntell downstream distribution of Hermes Agent, not an official Nous Research product. Source review is not installation or runtime evidence.</p>
+        </div>
+        <div className="ri-product-instrument">
+          <p>RUNTIME STATES / CONCEPTUAL MAP</p>
+          <ol>
+            <li><span>01</span><div><strong>Selected</strong><small>The operator chose a runtime or component.</small></div></li>
+            <li><span>02</span><div><strong>Registered</strong><small>The runtime discovered and registered it.</small></div></li>
+            <li><span>03</span><div><strong>Exposed</strong><small>The tool is available in the current session.</small></div></li>
+            <li><span>04</span><div><strong>Exercised</strong><small>A real call produced an inspectable result or receipt.</small></div></li>
+          </ol>
+        </div>
+      </section>
       <section className="studio-section studio-shell" aria-labelledby="ares-capabilities-heading">
         <div className="studio-section-heading">
           <div><p className="studio-eyebrow">01 / CAPABILITY OWNERSHIP</p><h2 id="ares-capabilities-heading">Inherited, owned,<br /><em>and gated.</em></h2></div>
-          <p>A feature in the source tree is not automatically active in every Ares installation. The status and provenance of each layer matter.</p>
+          <p>Source reviewed November 16, 2026. A feature in the source tree is not automatically active in every Ares installation.</p>
         </div>
         <div className="ri-architecture-grid">
           {capabilities.map((item) => (
@@ -52,7 +72,11 @@ export default function AresPage() {
           <li><a href="https://github.com/RecursiveIntell/recursive-agent/pull/37" target="_blank" rel="noreferrer">Unmerged · Recursive Agent #37</a> — larger conflicting composition candidate, not a shipped runtime.</li>
         </ul>
         <p>Installed/registered/exposed/exercised are different states. None of the above establish an autonomous production RSI system.</p>
-        <Link href="/install" className="studio-text-link">Inspect installation options and caveats ↗</Link>
+        <div className="studio-actions">
+          <Link href="/work/ares-runtime-case" className="studio-text-link">Read the runtime case study ↗</Link>
+          <Link href="/work/ares-approval-case" className="studio-text-link">Read the approval case study ↗</Link>
+          <Link href="/evidence#ares-264" className="studio-text-link">Browse engineering evidence ↗</Link>
+        </div>
       </section>
       <StudioCTA />
       <StudioFooter />

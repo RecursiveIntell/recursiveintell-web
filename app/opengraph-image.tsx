@@ -49,8 +49,8 @@ export default function Image() {
           letterSpacing: "-4px",
         }}
       >
-        <span>AI systems.</span>
-        <span style={{ color: "#ddcefa" }}>Built to be understood.</span>
+        <span>AI you can</span>
+        <span style={{ color: "#cbb6ff" }}>look inside.</span>
       </div>
       <div
         style={{

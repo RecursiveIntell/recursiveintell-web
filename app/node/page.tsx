@@ -7,6 +7,7 @@ import {
   StatusBadge,
 } from "../components/SiteChrome";
 import { NodeConsole } from "../components/NodeConsole";
+import { NodePlanner } from "../components/NodePlanner";
 import { coreLinks } from "../content";
 
 export const metadata: Metadata = pageMetadata("/node", {
@@ -351,6 +352,10 @@ export default function NodePage() {
             </small>
           </div>
         </div>
+      </section>
+
+      <section className="shell" aria-label="Node R1 inquiry planner">
+        <NodePlanner />
       </section>
 
       <section className="node-disclaimer shell">

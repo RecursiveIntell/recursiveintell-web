@@ -1,0 +1,19 @@
+.controls{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 0;border-block:1px solid var(--studio-line)}
+.controls>div,.links{display:flex;flex-wrap:wrap;gap:8px 12px}
+.controls button{min-height:44px;padding:8px 13px;border:1px solid var(--studio-control-line);border-radius:6px;background:var(--studio-white);color:var(--studio-ink);cursor:pointer;font:inherit;font-size:.88rem}
+.controls button[aria-pressed=true]{background:var(--studio-accent);color:var(--studio-accent-ink);border-color:var(--studio-accent)}
+.controls button:hover:not([aria-pressed=true]){border-color:var(--studio-accent)}
+.controls>p{margin:0;color:var(--studio-muted);font:.75rem/1.5 var(--mono)}
+.record{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:clamp(17px,4vw,50px);padding:24px 0 27px;border-bottom:1px solid var(--studio-line);scroll-margin-top:34px}
+.record[hidden]{display:none}
+.record:target{border-bottom-color:var(--studio-accent)}
+.index{display:grid;align-content:start;justify-items:start;gap:7px;color:var(--studio-muted);font:.75rem/1.5 var(--mono)}
+.index strong{display:block;border:1px solid var(--studio-line);padding:4px 8px;border-radius:5px;color:var(--studio-accent);font-weight:540}
+.index strong[data-group=Merged]{color:#cbe9a7}
+.index strong[data-group="Reviews & drafts"]{color:#f4d8a7}
+.record h3{margin:0 0 7px;font-size:clamp(20px,2.7vw,35px);line-height:1.15;letter-spacing:-.045em;font-weight:565}
+.record p{color:var(--studio-muted);max-width:70ch;margin:0 0 8px;line-height:1.6}
+.record details{margin:9px 0;background:var(--studio-white);border:1px solid var(--studio-line);border-radius:6px;padding:0 12px;font-size:.9rem}
+.record summary{cursor:pointer;padding:11px 0;color:var(--studio-ink);font-weight:600}
+.links a{font-size:.85rem;padding:5px 0;color:var(--studio-accent);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:650px){.record{grid-template-columns:1fr;gap:10px}.index{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}}

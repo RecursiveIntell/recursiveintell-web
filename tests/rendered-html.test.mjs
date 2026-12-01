@@ -130,9 +130,7 @@ test("the public install path selects Ares and keeps credentials in the local pr
 
 test("studio home connects engineering work, systems, consulting and bounded recognition", async () => {
   const html = await readBuiltPage("/");
-  assert.match(html, /AI systems\./);
-  assert.match(html, /Built to be/);
-  assert.match(html, /understood\./);
+  assert.match(html, /<h1[^>]*>AI you can<br\s*\/?><em>look inside\.<\/em><\/h1>/);
   for (const route of [
     "/work",
     "/josh",
@@ -146,12 +144,7 @@ test("studio home connects engineering work, systems, consulting and bounded rec
   assert.match(html, /href="https:\/\/www\.recursiveintell\.com\/game\/claw"/);
   assert.match(html, /Play the OpenAI RPG/);
   assert.match(html, /independent/i);
-  assert.match(html, /Teknium, creator of Hermes Agent/i);
-  assert.match(
-    html,
-    /not a customer testimonial, partnership, or product endorsement/i,
-  );
-  assert.match(html, /https:\/\/x\.com\/Teknium\/status\/2084892532392276364/);
+  assert.match(html, /contributions do not imply affiliation with NVIDIA/i);
   assert.match(html, /rel="canonical" href="https:\/\/recursiveintell\.com"/i);
   assert.doesNotMatch(html, /"applicationCategory":"DeveloperApplication"/);
   assert.doesNotMatch(
@@ -174,7 +167,7 @@ test("accepted upstream contribution is consistent across the portfolio surfaces
       /NVIDIA employee|NVIDIA partner|first third-party contributor/i,
     );
   }
-  for (const route of ["/", "/josh", "/about"]) {
+  for (const route of ["/josh", "/about"]) {
     const html = await readBuiltPage(route);
     assert.match(html, /Highlighted and reposted by Teknium/);
     assert.match(html, /href="https:\/\/x\.com\/Teknium\/reposts"/);

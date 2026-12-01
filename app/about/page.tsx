@@ -15,9 +15,9 @@ export default function About() {
     <main className="studio-page">
       <StudioHeader />
       <StudioIntro
-        label="THE STUDIO / THE APPROACH"
-        title="Independent thinking."
-        accent="Inspectable systems."
+        label="FOUNDER / RECURSIVEINTELL"
+        title="Josh Stevenson."
+        accent="Systems engineer."
         body="RecursiveIntell is a founder-led applied R&D studio and public engineering portfolio. Josh Stevenson builds the underlying pieces of useful AI, from agent execution to local memory."
       />
       <section className="studio-about-grid studio-shell">
