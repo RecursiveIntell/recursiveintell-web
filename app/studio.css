@@ -1,16 +1,16 @@
-/* Shared RecursiveIntell design: permanent dark-first graphite, ivory, and satin brass.
+/* Shared RecursiveIntell design: permanent dark-first graphite, ivory, and lavender.
    Imported after the preserved product layouts. */
 :root {
-  --studio-paper: #0e1119;
-  --studio-white: #191e28;
-  --studio-ink: #f3efe7;
-  --studio-muted: #b9bac6;
-  --studio-line: #59606d;
-  --studio-control-line: #7c7f8d;
+  --studio-paper: #100e16;
+  --studio-white: #191621;
+  --studio-ink: #f2eef8;
+  --studio-muted: #c0bacb;
+  --studio-line: #494254;
+  --studio-control-line: #82788e;
   --studio-accent-ink: #141821;
-  --studio-brass-soft: #f4d8a7;
-  --studio-accent: #e5bf7c;
-  --studio-dark: #090c12;
+  --studio-brass-soft: #e7d9ff;
+  --studio-accent: #cbb6ff;
+  --studio-dark: var(--studio-paper);
   --studio-purple: var(--studio-accent); /* legacy alias, same owner */
   --ink: #090c12;
   --ink-2: #111722;

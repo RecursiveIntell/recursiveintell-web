@@ -25,8 +25,7 @@ export const contact = {
 export const businessNavigation = [
   { href: "/work", label: "Work" },
   { href: "/systems", label: "Systems" },
-  { href: "/portfolio", label: "Library" },
+  { href: "/evidence", label: "Evidence" },
   { href: "/workshop", label: "Workshop" },
   { href: "/about", label: "About" },
-  { href: "/services", label: "Services" },
 ] as const;

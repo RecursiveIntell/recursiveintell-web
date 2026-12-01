@@ -34,24 +34,24 @@ function expectContrast(name, fg, bg, minimum) {
   assert.ok(ratio(fg, bg) >= minimum, `${name}: ${ratio(fg, bg).toFixed(2)}:1 below ${minimum}:1`);
 }
 
-test("permanent studio canvas, card, text, supporting text and gold meet contrast targets", () => {
-  assert.equal(tokens["--studio-paper"], "#0e1119");
-  assert.equal(tokens["--studio-white"], "#191e28");
-  assert.equal(tokens["--studio-dark"], "#090c12");
-  for (const surface of ["--studio-paper", "--studio-white", "--studio-dark"]) {
+test("permanent studio canvas, card, text, supporting text and lavender meet contrast targets", () => {
+  assert.equal(tokens["--studio-paper"], "#100e16");
+  assert.equal(tokens["--studio-white"], "#191621");
+  assert.match(root[1], /--studio-dark:\s*var\(--studio-paper\)/);
+  for (const surface of ["--studio-paper", "--studio-white"]) {
     expectContrast(`body on ${surface}`, tokens["--studio-ink"], tokens[surface], 7);
     expectContrast(`supporting text on ${surface}`, tokens["--studio-muted"], tokens[surface], 4.5);
-    expectContrast(`gold accent on ${surface}`, tokens["--studio-accent"], tokens[surface], 4.5);
+    expectContrast(`lavender accent on ${surface}`, tokens["--studio-accent"], tokens[surface], 4.5);
   }
-  expectContrast("gold button label", tokens["--studio-accent-ink"], tokens["--studio-accent"], 4.5);
-  expectContrast("gold hover button label", tokens["--studio-accent-ink"], tokens["--studio-brass-soft"], 4.5);
+  expectContrast("accent button label", tokens["--studio-accent-ink"], tokens["--studio-accent"], 4.5);
+  expectContrast("accent hover button label", tokens["--studio-accent-ink"], tokens["--studio-brass-soft"], 4.5);
   expectContrast("control border on raised panel", tokens["--studio-control-line"], tokens["--studio-white"], 3);
 });
 
 test("dark tokens are applied across studio, workshop, business routes and Bridge", () => {
   assert.match(studio, /:root\s*\{\s*color-scheme:\s*dark;/);
   assert.match(layout, /colorScheme:\s*"dark"/);
-  assert.match(layout, /themeColor:\s*"#090c12"/);
+  assert.match(layout, /themeColor:\s*"#100e16"/);
   assert.match(studio, /\.studio-page\s*\{\s*background:\s*var\(--studio-paper\)/);
   assert.match(workshop, /\.workshop\{color-scheme:dark;--cw-ink:#f3efe7/);
   assert.match(workshop, /background:#0e1119;color:var\(--cw-ink\)/);

@@ -75,6 +75,8 @@ export function MemoryProof({ extended = false }: { extended?: boolean }) {
           {scenarios.map((item, index) => (
             <button
               key={item.id}
+              type="button"
+              aria-pressed={scenario === index}
               className={scenario === index ? "active" : ""}
               onClick={() => {
                 setScenario(index);
