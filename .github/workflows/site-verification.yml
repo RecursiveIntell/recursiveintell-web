@@ -1,15 +1,14 @@
 name: Website source and publish gates
 on:
-  pull_request:
-  push:
-    branches: [main]
+  # MSI CI: manual dispatch only. Previous triggers: pull_request, push
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   website:
-    runs-on: ubuntu-latest
+    runs-on: msi
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
