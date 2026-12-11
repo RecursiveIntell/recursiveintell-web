@@ -48,6 +48,7 @@ export default function PrivacyPage() {
           </article>
           <article>
             <h2>Project inquiries</h2>
+            <p>The project builder, planning tools and simulations run in your browser. They do not save your answers to a site database or send them to a model. A copy button puts text on your device clipboard. Opening a draft passes its contents to your email app. Reset clears the current exercise, but does not erase clipboard contents or drafts in other apps.</p>
             <p>
               Do not send credentials, private datasets, regulated records, or
               confidential source material in an initial inquiry. Data handling,
@@ -69,7 +70,7 @@ export default function PrivacyPage() {
             <p>
               This notice should change whenever the deployed site adds
               analytics, forms, accounts, storage, or another data-processing
-              surface. Last source review: October 2, 2026.
+              surface. Source reviewed December 11, 2026.
             </p>
           </article>
         </div>

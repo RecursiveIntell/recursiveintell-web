@@ -6,7 +6,17 @@ const nextConfig: NextConfig = {
     return [{ source: "/game/claw", destination: "/game/claw/index.html" }];
   },
   async redirects() {
-    return legacyRouteRedirects.map((redirect) => ({ ...redirect }));
+    return [
+      ...legacyRouteRedirects.map((redirect) => ({ ...redirect })),
+      // Consolidate document URLs. Keep the game, private surfaces, APIs
+      // and static files on their existing origins.
+      {
+        source: "/:path((?!game(?:/|$)|api(?:/|$)|bridge(?:/|$))[a-zA-Z0-9/-]*)",
+        has: [{ type: "host", value: "www\\.recursiveintell\\.com" }],
+        destination: "https://recursiveintell.com/:path",
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     return [

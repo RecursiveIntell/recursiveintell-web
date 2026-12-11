@@ -1983,7 +1983,7 @@ select {
     padding: 45px 0 35px;
   }
   .studio-intro h1 {
-    font-size: 48px;
+    font-size: min(13vw, 48px);
     letter-spacing: -2.5px;
   }
   .studio-intro > div > p {
@@ -2356,3 +2356,11 @@ select {
 .studio-workshop-entry > a:focus-visible { outline: 3px solid var(--studio-brass-soft); }
 .studio-page ::selection,
 .business-page ::selection { background: var(--studio-accent); color: var(--studio-accent-ink); }
+
+/* Keep links in profile and studio copy on the same baseline as the text. */
+:is(.studio-profile, .studio-about-grid) p .studio-text-link {
+  display: inline;
+  padding: 0;
+  font-size: inherit;
+  color: var(--studio-accent);
+}

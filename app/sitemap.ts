@@ -1,9 +1,12 @@
+import { guidesApproved } from "./data/consulting/guides.ts";
 import type { MetadataRoute } from "next";
+import { commercialRoutes } from "./lib/consulting/routes.ts";
 
 const siteUrl = "https://recursiveintell.com";
 const routes = [
   "",
   "/josh",
+  "/research",
   "/services",
   "/work",
   "/systems",
@@ -25,9 +28,13 @@ const routes = [
   "/install",
   "/portfolio",
   "/doctrine",
+  ...commercialRoutes.filter(
+    (path) => guidesApproved || !path.startsWith("/guides"),
+  ),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  if (process.env.RI_PRICE_MODE === "owner-review") return [];
   return routes.map((route, index) => ({
     url: `${siteUrl}${route}`,
     changeFrequency: index === 0 ? "weekly" : "monthly",

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { pageMetadata } from "../lib/page-metadata";
 import type { Metadata } from "next";
 import { PortfolioExplorer } from "../components/PortfolioExplorer";
@@ -12,7 +13,7 @@ import {
 
 export const metadata: Metadata = pageMetadata("/portfolio", {
   alternates: { canonical: "/portfolio" },
-  title: "Portfolio",
+  title: "Josh Stevenson’s public repositories and Rust packages",
   description:
     "Explore RecursiveIntell repositories, published crates, and a reviewed package catalog, with source status visible.",
 });
@@ -40,7 +41,7 @@ export default function PortfolioPage() {
         <header>
           <p className="studio-eyebrow">CURATED / PUBLIC SOURCE</p>
           <h2 id="source-index-heading">The engineering, readable without JavaScript.</h2>
-          <p>These descriptions identify source-owned work, not commercial deployments or guaranteed behavior. Source review: November 2026.</p>
+          <p>These descriptions identify source-owned work, not commercial deployments or guaranteed behavior. Project descriptions reviewed in November 2026. <Link className="studio-text-link" href="/research">Read the research notes →</Link></p>
         </header>
         <div className="portfolio-source-grid">
           {publicHighlights.map((project) => (
@@ -55,7 +56,7 @@ export default function PortfolioPage() {
           <summary>All {publicRepos.total_public_repositories} public repositories in the dated GitHub snapshot ({publicRepos.observed_date})</summary>
           <p>Includes historical, archived and forked repositories. Public repository count is not an original-software or production-readiness claim. Live metrics below have separate freshness indicators.</p>
           <ul>{publicRepos.repositories.map((project) => (
-            <li key={project.name}><a href={project.url} target="_blank" rel="noreferrer">{project.name}</a>{project.archived ? " · archived" : ""}</li>
+            <li key={project.name}><a href={project.url} target="_blank" rel="noreferrer">{project.name}</a>{project.fork ? " · fork" : ""}{project.archived ? " · archived" : ""}</li>
           ))}</ul>
         </details>
       </section>

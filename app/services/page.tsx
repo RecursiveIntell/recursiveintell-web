@@ -1,7 +1,11 @@
+import Link from "next/link";
+import { Catalog } from "../components/consulting/Catalog";
+import { ProjectCTA } from "../components/consulting/Page";
+import { getPrice, preview, rated } from "../data/consulting/pricing";
 import { pageMetadata } from "../lib/page-metadata";
 import type { Metadata } from "next";
 import { StudioHeader, StudioFooter } from "../components/StudioChrome";
-import { StudioIntro, StudioCTA } from "../components/Studio";
+import { StudioIntro } from "../components/Studio";
 import { serviceOffers, consultingAreas } from "../data/services";
 import { contact } from "../config/site";
 export const metadata: Metadata = pageMetadata("/services", {
@@ -16,10 +20,23 @@ export default function Services() {
       <StudioHeader />
       <StudioIntro
         label="CONSULTING / DESIGN / IMPLEMENTATION"
-        title="A focused scope."
-        accent="A useful result."
-        body="Bring the system or workflow that needs to work better. We’ll identify the right intervention, define the outcome, and build toward something your team can inspect and retain."
+        title="Make work simpler."
+        accent="Keep control."
+        body="I build automation and custom software around the tools you already use. Start with a single problem, like a missed follow-up or a report that takes all Friday. Your staff keep the final say."
       />
+      <div className="studio-shell biz">
+        <div className="biz-actions">
+          <Link className="studio-button primary" href="/contact/project">
+            {rated || preview ? getPrice("discovery") + " · " : ""}Discuss a
+            workflow →
+          </Link>
+          <Link href="/pricing">Browse pricing</Link>
+          <Link href="/demos">Try a simulation</Link>
+          <Link href="/how-we-work">How we work</Link>
+          <Link href="/services/technical">Technical consulting</Link>
+        </div>
+        <Catalog />
+      </div>
       <section className="studio-shell studio-services">
         <div className="studio-work-index">
           <span>FOUR WAYS TO START</span>
@@ -100,7 +117,9 @@ export default function Services() {
           Consulting is not a certification or a guarantee of business outcomes.
         </p>
       </section>
-      <StudioCTA />
+      <div className="studio-shell biz">
+        <ProjectCTA />
+      </div>
       <StudioFooter />
     </main>
   );

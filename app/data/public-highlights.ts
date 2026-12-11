@@ -2,7 +2,7 @@ export const publicHighlights = [
   {
     "name": "Ares",
     "category": "Agent host",
-    "status": "Active downstream distribution",
+    "status": "Independent downstream distribution",
     "description": "Hermes-compatible agent host, operator-owned release lifecycle and explicit integration boundaries.",
     "source": "https://github.com/RecursiveIntell/Ares"
   },
@@ -30,7 +30,7 @@ export const publicHighlights = [
   {
     "name": "semantic-memory",
     "category": "Memory engine",
-    "status": "Research-grade retrieval",
+    "status": "Archived / retrieval research",
     "description": "SQLite-authoritative memory and temporal history, hybrid search, derived index, receipts.",
     "source": "https://github.com/RecursiveIntell/semantic-memory"
   },

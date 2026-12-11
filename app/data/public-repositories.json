@@ -1,243 +1,296 @@
 {
   "schema_version": 1,
-  "observed_date": "2026-11-18",
-  "source": "GitHub RecursiveIntell connected repository inventory, public visibility only; dated snapshot, not complete evidence of ownership or product readiness",
-  "total_public_repositories": 47,
+  "observed_date": "2026-12-11",
+  "source": "GitHub public user repositories API, RecursiveIntell, owner filter. Includes forks and archives.",
+  "total_public_repositories": 48,
   "repositories": [
     {
       "name": "agent-graph-mcp",
       "url": "https://github.com/RecursiveIntell/agent-graph-mcp",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "agent-memory-kits",
       "url": "https://github.com/RecursiveIntell/agent-memory-kits",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "Aphelion",
       "url": "https://github.com/RecursiveIntell/Aphelion",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "Ares",
       "url": "https://github.com/RecursiveIntell/Ares",
-      "archived": false
+      "archived": false,
+      "fork": true
     },
     {
       "name": "AresParts-",
       "url": "https://github.com/RecursiveIntell/AresParts-",
-      "archived": false
+      "archived": false,
+      "fork": true
     },
     {
       "name": "awesome-mcp-servers",
       "url": "https://github.com/RecursiveIntell/awesome-mcp-servers",
-      "archived": false
+      "archived": false,
+      "fork": true
     },
     {
       "name": "bitemporal-runtime",
       "url": "https://github.com/RecursiveIntell/bitemporal-runtime",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "boundary-compiler",
       "url": "https://github.com/RecursiveIntell/boundary-compiler",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "ClawGuard",
       "url": "https://github.com/RecursiveIntell/ClawGuard",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "codex-openai",
       "url": "https://github.com/RecursiveIntell/codex-openai",
-      "archived": false
+      "archived": false,
+      "fork": true
     },
     {
       "name": "cpu-router-cargo-automation",
       "url": "https://github.com/RecursiveIntell/cpu-router-cargo-automation",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "esp32-max-lm-training",
       "url": "https://github.com/RecursiveIntell/esp32-max-lm-training",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "esp32-reusable",
       "url": "https://github.com/RecursiveIntell/esp32-reusable",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "esp32-s3-lstm-proof",
       "url": "https://github.com/RecursiveIntell/esp32-s3-lstm-proof",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "esp32-sensor-hub",
       "url": "https://github.com/RecursiveIntell/esp32-sensor-hub",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "esp32-sentinel",
       "url": "https://github.com/RecursiveIntell/esp32-sentinel",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "esp32s3-edge-ai",
       "url": "https://github.com/RecursiveIntell/esp32s3-edge-ai",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "fib-quant",
       "url": "https://github.com/RecursiveIntell/fib-quant",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "forge-memory-bridge",
       "url": "https://github.com/RecursiveIntell/forge-memory-bridge",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "Gloss",
       "url": "https://github.com/RecursiveIntell/Gloss",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "hermes-official-plugins",
       "url": "https://github.com/RecursiveIntell/hermes-official-plugins",
-      "archived": false
+      "archived": false,
+      "fork": true
     },
     {
       "name": "Hootie",
       "url": "https://github.com/RecursiveIntell/Hootie",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "kv-lossless-11x",
       "url": "https://github.com/RecursiveIntell/kv-lossless-11x",
-      "archived": true
+      "archived": true,
+      "fork": false
     },
     {
       "name": "Libraries",
       "url": "https://github.com/RecursiveIntell/Libraries",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "llama.cpp",
       "url": "https://github.com/RecursiveIntell/llama.cpp",
-      "archived": false
+      "archived": false,
+      "fork": true
     },
     {
       "name": "llm-pipeline",
       "url": "https://github.com/RecursiveIntell/llm-pipeline",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "local-llm-backend",
       "url": "https://github.com/RecursiveIntell/local-llm-backend",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "mnemes",
       "url": "https://github.com/RecursiveIntell/mnemes",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "pal",
       "url": "https://github.com/RecursiveIntell/pal",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "parameter-golf",
       "url": "https://github.com/RecursiveIntell/parameter-golf",
-      "archived": false
+      "archived": false,
+      "fork": true
     },
     {
       "name": "Personal-AI-Router",
       "url": "https://github.com/RecursiveIntell/Personal-AI-Router",
-      "archived": false
+      "archived": false,
+      "fork": true
     },
     {
       "name": "PortalDoctor",
       "url": "https://github.com/RecursiveIntell/PortalDoctor",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "proveKV",
       "url": "https://github.com/RecursiveIntell/proveKV",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "recursive-agent",
       "url": "https://github.com/RecursiveIntell/recursive-agent",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "Recursive-Linux",
       "url": "https://github.com/RecursiveIntell/Recursive-Linux",
-      "archived": false
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "RecursiveIntell",
+      "url": "https://github.com/RecursiveIntell/RecursiveIntell",
+      "archived": false,
+      "fork": false
     },
     {
       "name": "recursiveintell-web",
       "url": "https://github.com/RecursiveIntell/recursiveintell-web",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "ri-agent-graph",
       "url": "https://github.com/RecursiveIntell/ri-agent-graph",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "Rip",
       "url": "https://github.com/RecursiveIntell/Rip",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "semantic-memory",
       "url": "https://github.com/RecursiveIntell/semantic-memory",
-      "archived": true
+      "archived": true,
+      "fork": false
     },
     {
       "name": "semantic-memory-forge",
       "url": "https://github.com/RecursiveIntell/semantic-memory-forge",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "semantic-memory-mcp",
       "url": "https://github.com/RecursiveIntell/semantic-memory-mcp",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "semantic-memory-plugin",
       "url": "https://github.com/RecursiveIntell/semantic-memory-plugin",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "Server-Monitor",
       "url": "https://github.com/RecursiveIntell/Server-Monitor",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "StableMaster",
       "url": "https://github.com/RecursiveIntell/StableMaster",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "tiered-edge-ai",
       "url": "https://github.com/RecursiveIntell/tiered-edge-ai",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "turbo-quant",
       "url": "https://github.com/RecursiveIntell/turbo-quant",
-      "archived": false
+      "archived": false,
+      "fork": false
     },
     {
       "name": "VisionForge",
       "url": "https://github.com/RecursiveIntell/VisionForge",
-      "archived": false
+      "archived": false,
+      "fork": false
     }
   ]
 }

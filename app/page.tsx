@@ -1,3 +1,5 @@
+import { PublicIdentity } from "./components/PublicIdentity";
+import { FrontDoor } from "./components/consulting/FrontDoor";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,15 +15,6 @@ export const metadata: Metadata = pageMetadata("/", {
   openGraph: { title: "AI you can look inside. | RecursiveIntell" },
 });
 
-const identity = {
-  "@context": "https://schema.org",
-  "@graph": [
-    { "@type": "WebSite", name: site.name, url: site.url, description: site.description },
-    { "@type": "Person", name: contact.name, jobTitle: contact.role, url: `${site.url}/josh`, email: contact.email, sameAs: ["https://github.com/RecursiveIntell", "https://x.com/RecursiveIntell"] },
-    { "@type": "Organization", name: site.name, url: site.url, founder: { "@type": "Person", name: contact.name } },
-  ],
-};
-
 const work = [
   { index: "01", type: "UPSTREAM / NVIDIA PAIR", title: "Make a trust change mean something.", body: "Notify peers only after a new endorsement is saved. Test what happens when the write fails or the endorsement already exists.", href: nvidiaContribution.pullRequest, action: `Merged PR #62 · ${nvidiaContribution.dateLabel}` },
   { index: "02", type: "RUNTIME / ARES", title: "Keep a working release within reach.", body: "Separate the active agent runtime from the development checkout, so a candidate can be staged before the selected release changes.", href: "/work/ares-runtime-case", action: "Read the runtime case study" },
@@ -35,17 +28,17 @@ function Arrow({ external = false }: { external?: boolean }) {
 export default function Home() {
   return (
     <main className="studio-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(identity) }} />
+      <PublicIdentity page="/" />
       <StudioHeader />
       <div className={styles.home}>
         <section className={`${styles.shell} ${styles.hero}`} aria-labelledby="home-title">
           <div className={styles.copy}>
             <p className={styles.kicker}><i /> INDEPENDENT AI SYSTEMS ENGINEERING</p>
             <h1 id="home-title">AI you can<br /><em>look inside.</em></h1>
-            <p className={styles.lede}>I’m <Link href="/josh">Josh Stevenson</Link>. I build open-source agent runtimes and local memory tools for inspecting what ran, what changed, and where the answer came from.</p>
+            <p className={styles.lede}>I’m <Link href="/josh">Josh Stevenson</Link>. I help small businesses cut paperwork with automation and custom software. I also build the agent and memory systems behind AI tools.</p>
             <div className={styles.actions}>
-              <Link href="/work" className={styles.primary}>Explore my work <Arrow /></Link>
-              <Link href="/contact" className={styles.secondary}>Get in touch <Arrow external /></Link>
+              <Link href="/services" className={styles.primary}>Find business solutions <Arrow /></Link>
+              <Link href="/work" className={styles.secondary}>Explore engineering <Arrow /></Link>
             </div>
           </div>
           <figure className={styles.figure}>
@@ -58,6 +51,7 @@ export default function Home() {
           <Link href="/evidence#nvidia-pair-62" className={styles.signal}><i /> Two merged NVIDIA PAIR PRs <Arrow /></Link>
           <span>RUST / PYTHON / TYPESCRIPT</span><span>ALBERTVILLE, AL · REMOTE U.S.</span>
         </div>
+        <div className={styles.shell}><FrontDoor /></div>
         <section className={`${styles.shell} ${styles.section}`} aria-labelledby="systems-title">
           <header className={styles.sectionHeading}>
             <div><p className={styles.kicker}>01 / OPEN-SOURCE SYSTEMS</p><h2 id="systems-title">What I’m building.</h2></div>
@@ -98,7 +92,7 @@ export default function Home() {
               <div><p>{item.body}</p><a href={item.href}>{item.action} <Arrow external={item.href.startsWith("https:")} /></a></div>
             </article>)}
           </div>
-          <p className={styles.proofNote}>Also merged upstream: <a href={nvidiaProxyContribution.pullRequest}>NVIDIA PAIR #139 <Arrow external /></a>, a test-only regression improvement. The contributions do not imply affiliation with NVIDIA.</p>
+          <p className={styles.proofNote}>Also merged upstream · <a href={nvidiaProxyContribution.pullRequest}>NVIDIA PAIR #139 <Arrow external /></a>, a test-only regression improvement credited in the <a href={nvidiaProxyContribution.releaseNotes}>1.1 release notes</a>. The contributions do not imply affiliation with NVIDIA.</p>
         </section>
         <section className={`${styles.shell} ${styles.extras}`} aria-label="More from RecursiveIntell">
           <Link href="/portfolio"><span>THE LIBRARY</span><strong>Repositories &amp; Rust crates <Arrow /></strong><p>Browse the public engineering catalog.</p></Link>
@@ -109,7 +103,7 @@ export default function Home() {
           <p className={styles.kicker}>03 / WORK WITH ME</p>
           <h2 id="contact-title">What are you<br /><em>trying to build?</em></h2>
           <p>I’m open to engineering roles and focused consulting on agent infrastructure, developer tools, and local AI. Tell me what you’re working on and where it’s getting stuck.</p>
-          <div className={styles.actions}><Link href="/contact" className={styles.primary}>Start a conversation <Arrow external /></Link><Link className={styles.secondary} href="/services">See consulting options <Arrow /></Link></div>
+          <div className={styles.actions}><Link href="/contact/project" className={styles.primary}>Start a project <Arrow external /></Link><Link className={styles.secondary} href="/contact">Hiring or collaborating? <Arrow /></Link></div>
         </section>
       </div>
       <StudioFooter />

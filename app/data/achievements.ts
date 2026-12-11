@@ -19,6 +19,7 @@ export const nvidiaContribution = {
 
 
 export const nvidiaProxyContribution = {
+  releaseNotes: "https://docs.nvidia.com/local-ai/nvpair/release-notes/",
   title: "NVIDIA PAIR: real-socket flush deadline regression",
   date: "2026-10-30",
   dateLabel: "October 30, 2026",

@@ -4,6 +4,7 @@ import "./globals.css";
 import "./business.css";
 import "./studio.css";
 import "./editorial.css";
+import "./consulting.css";
 import { SiteEffects } from "./components/SiteEffects";
 import { site } from "./config/site";
 
@@ -20,6 +21,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  ...(process.env.RI_PRICE_MODE === "owner-review"
+    ? { robots: { index: false, follow: false } }
+    : {}),
   title: {
     default: "RecursiveIntell | Independent AI Systems Engineering",
     template: "%s · RecursiveIntell",
@@ -70,6 +74,12 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <SiteEffects />
+        {process.env.RI_PRICE_MODE === "owner-review" && (
+          <div className="review-ribbon">
+            Owner review only · Proposed prices and scopes · No offers or
+            commitments
+          </div>
+        )}
         {children}
       </body>
     </html>
