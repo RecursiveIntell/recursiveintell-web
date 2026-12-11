@@ -44,6 +44,7 @@ export const navigationGroups = [
     label: "Engineering",
     links: [
       ["/work", "Selected work"],
+      ["/research", "Public research"],
       ["/systems", "Systems"],
       ["/evidence", "Evidence"],
       ["/services/technical", "Technical consulting"],

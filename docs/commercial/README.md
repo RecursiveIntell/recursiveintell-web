@@ -1,6 +1,6 @@
 # Commercial studio handoff
 
-The [work log](WORKLOG.md) records the base and checks. See the [source ledger](sources.md) for dates, scope corrections and limitations. Changes on this branch require owner review before release. Local builds and PR checks do not establish publication.
+The [work log](WORKLOG.md) records the base and checks. See the [source ledger](sources.md) for dates, scope corrections and limitations. Owner authorized the quote-only site release on December 11, 2026. Rates and new terms require separate approval. Local builds and PR checks do not establish publication.
 
 ## Route inventory
 
@@ -18,11 +18,15 @@ Each row below is implemented and verified locally in the default build. Each su
 | Simulations | `/demos` + maintenance, contractors, workflow, knowledge | Four working scripted exercises. No remote access or external action. |
 | Comparisons | `/compare` + consulting-options, custom-vs-existing, local-vs-cloud | Shorter comparisons live on the index and in the pricing guide. |
 | Guides | `/guides` + first-workflow, scope, maintenance-handoff, contractor-follow-up, human-review, connecting-software, measure-a-pilot | Seven AI-assisted drafts and their index. Accessible via links, noindex and omitted from sitemap until approved. No personal byline. |
+| Public research | `/research` | Four linked topics, measured limitations and proposed tests. No private work or unpublished results. |
 | Existing engineering | `/josh`, `/about`, `/work`, both Ares case pages, `/systems`, `/ares`, `/evidence`, `/changes`, `/portfolio`, `/pro` | Existing rendered, contribution and public projection checks retained. |
-| Other surfaces | `/mnemes`, `/product`, `/node`, `/proof`, `/platform`, `/install`, `/doctrine`, `/workshop`, `/api/workshop`, `/api/portfolio`, `/game/claw`, `/bridge` | Stable paths. The Bridge entry has no search listing. Its external sign-in and owner-only access were not exercised. |
+| Other surfaces | `/mnemes`, `/product`, `/node`, `/proof`, `/platform`, `/install`, `/doctrine`, `/workshop`, `/api/workshop`, `/api/portfolio`, `/game/claw`, `/bridge` | Stable paths. The Bridge entry has no search listing. Anonymous HEAD to the separate host returned 401. Signed-in permissions were not exercised. |
 | Deferred | Live sandbox, customer portal, managed connections, business assistant, more calculators or city pages, marketing analytics, customer case studies | Require real demand, scoped permissions, controls, costs or evidence. No reservation, payment or submission backend. |
 
 ## Maintenance
+
+- Keep the founder page at `/josh`, studio description at `/about` and public profiles in `app/components/PublicIdentity.tsx`. Retain the stable entity IDs in service records. The apex domain owns document canonicals. The www host continues to serve the game and private or API routes directly.
+- Refresh `app/data/public-repositories.json` from GitHub’s anonymous owner endpoint. Paginate as necessary. Confirm visibility, review any additions or removals and record only name, public URL, fork and archive flags. Recheck research links and measured limits before updating any claims. Keep the dated snapshot separate from live results.
 
 - Edit shared navigation and contact in `app/config/site.ts`. Keep links and case facts with their existing owners. Service and industry records in `app/data/consulting/catalog.ts` refer to work numbers, demos, vendor IDs and price IDs. The service index sends only the filter fields to the browser. Maintain vendor requirements and dates alongside first-party links.
 - Edit server metadata and layouts in the consulting Page component, `app/lib/page-metadata.ts` and `app/consulting.css`. Update the route registry for additional static pages. Keep service schema truthful and omit unavailable prices, addresses and reviews. The server registry drives sitemap inclusion. Guide access remains public even when noindex. Never put private content in a route.

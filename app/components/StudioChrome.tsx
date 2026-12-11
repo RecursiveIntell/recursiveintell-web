@@ -207,6 +207,7 @@ export function StudioFooter() {
           <div>
             <small>EXPLORE</small>
             <Link href="/work">Selected work</Link>
+            <Link href="/research">Public research</Link>
             <Link href="/ares">Ares workbench</Link>
             <Link href="/evidence">Engineering evidence</Link>
             <Link href="/changes">Change history</Link>
@@ -226,6 +227,7 @@ export function StudioFooter() {
             <Link href="/demos">Interactive demos</Link>
             <Link href="/tools">Free tools</Link>
             <Link href="/guides">Guides</Link>
+            <Link href="/about">About RecursiveIntell</Link>
             <Link href="/josh">Meet Josh</Link>
             <Link href="/services">Services + consulting</Link>
             <a href={contact.careerHref}>Engineering roles</a>

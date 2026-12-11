@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { StudioHeader, StudioFooter } from "../StudioChrome";
 import { pageMetadata } from "@/app/lib/page-metadata";
+import { studio } from "../PublicIdentity";
 import { site } from "@/app/config/site";
 
 export function meta(path: string, title: string, description: string) {
@@ -54,10 +55,15 @@ export function Page({
   const service = path?.startsWith("/services/") && {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: title,
+    name: label,
     ...(typeof intro === "string" ? { description: intro } : {}),
     url: site.url + path,
-    provider: { "@type": "Organization", name: site.name, url: site.url },
+    provider: {
+      "@type": studio["@type"],
+      "@id": studio["@id"],
+      name: studio.name,
+      url: studio.url,
+    },
   };
   return (
     <main className="studio-page">

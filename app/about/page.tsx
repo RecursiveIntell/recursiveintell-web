@@ -1,3 +1,4 @@
+import { PublicIdentity } from "../components/PublicIdentity";
 import { pageMetadata } from "../lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -5,40 +6,51 @@ import { StudioHeader, StudioFooter } from "../components/StudioChrome";
 import { StudioIntro, StudioCTA, SystemGraphic } from "../components/Studio";
 import { Achievements } from "../components/Achievements";
 export const metadata: Metadata = pageMetadata("/about", {
-  title: "About the Studio",
+  title: {
+    absolute:
+      "About RecursiveIntell | AI consulting and research in North Alabama",
+  },
   description:
-    "RecursiveIntell is Josh Stevenson's independent applied R&D studio for agents, local memory, and systems infrastructure.",
+    "Josh Stevenson runs RecursiveIntell in Albertville, Alabama. Learn how his work on AI reliability informs small-business automation and software consulting.",
   alternates: { canonical: "/about" },
 });
 export default function About() {
   return (
     <main className="studio-page">
+      <PublicIdentity page="/about" />
       <StudioHeader />
       <StudioIntro
-        label="FOUNDER / RECURSIVEINTELL"
-        title="Josh Stevenson."
-        accent="Systems engineer."
-        body="RecursiveIntell is a founder-led applied R&D studio and public engineering portfolio. Josh Stevenson builds the underlying pieces of useful AI, from agent execution to local memory."
+        label="ALBERTVILLE, ALABAMA / REMOTE U.S."
+        title="RecursiveIntell."
+        accent="One engineer."
+        body="RecursiveIntell is a founder-led applied R&D studio in North Alabama. Josh Stevenson works directly with business owners on automation and custom software, and with engineering teams on AI infrastructure."
       />
       <section className="studio-about-grid studio-shell">
         <SystemGraphic compact />
         <div>
           <p className="studio-eyebrow">ONE CONNECTED BODY OF WORK</p>
           <h2>
-            The pieces matter.
+            From a request
             <br />
-            <em>So do the seams.</em>
+            <em>to a decision.</em>
           </h2>
           <p>
-            An agent runtime needs to know what it can do. A memory system needs
-            to preserve where its knowledge came from. A tool needs to report
-            what happened when a call failed.
+            A resident reports a leak but leaves out which sink is dripping.
+            What should the coordinator ask next? In the{" "}
+            <Link className="studio-text-link" href="/demos/maintenance">
+              maintenance simulation
+            </Link>
+            , you can inspect the original report and see what a person would
+            review.
           </p>
           <p>
-            The projects here investigate those questions through source code,
-            focused tests, and public documentation. They range from active
-            software to experimental components; each work page names the scope
-            of its evidence.
+            The same question drives the studio’s{" "}
+            <Link className="studio-text-link" href="/research">
+              public research
+            </Link>
+            . How can software remember the source of a record, keep corrections
+            visible and show whether an action succeeded? Each project includes
+            the limits of its evidence.
           </p>
           <Link href="/josh" className="studio-text-link">
             Meet Josh Stevenson ↗

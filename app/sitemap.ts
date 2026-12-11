@@ -6,6 +6,7 @@ const siteUrl = "https://recursiveintell.com";
 const routes = [
   "",
   "/josh",
+  "/research",
   "/services",
   "/work",
   "/systems",

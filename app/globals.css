@@ -930,7 +930,7 @@ ul, ol { margin: 0; padding: 0; }
 .portfolio-totals span { display: block; margin-top: 12px; color: #758191; font-size: 10px; }
 .portfolio-controls { display: grid; grid-template-columns: 1fr auto; gap: 25px; align-items: end; padding: 22px; border: 1px solid var(--line); background: #07101a; }
 .portfolio-view-tabs { display: flex; border: 1px solid var(--line); }
-.portfolio-view-tabs button { min-width: 170px; padding: 13px 15px; color: #768292; border: 0; border-right: 1px solid var(--line); background: transparent; cursor: pointer; font: 650 8px var(--mono); text-align: left; text-transform: uppercase; }
+.portfolio-view-tabs button { min-width: clamp(120px, 14vw, 170px); padding: 13px 15px; color: #768292; border: 0; border-right: 1px solid var(--line); background: transparent; cursor: pointer; font: 650 8px var(--mono); text-align: left; text-transform: uppercase; }
 .portfolio-view-tabs button:last-child { border-right: 0; }
 .portfolio-view-tabs button span { float: right; color: #4d5b6c; }
 .portfolio-view-tabs button.active { color: #071016; background: var(--cyan); }.portfolio-view-tabs button.active span { color: rgba(7,16,22,.55); }

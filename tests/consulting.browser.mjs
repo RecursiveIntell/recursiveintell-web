@@ -160,11 +160,30 @@ async function exercise() {
   const bridge = await page.request.get("/bridge");
   assert.match(await bridge.text(), /name="robots" content="noindex/);
   assert.match(bridge.headers()["permissions-policy"], /microphone=\(\)/);
+  for (const path of [
+    "/",
+    "/josh?via=profile",
+    "/services/automation",
+    "/research",
+  ]) {
+    const response = await page.request.get(path, {
+      headers: { Host: "www.recursiveintell.com" },
+      maxRedirects: 0,
+    });
+    assert.equal(response.status(), 308);
+    assert.equal(
+      response.headers().location,
+      "https://recursiveintell.com" + path,
+    );
+  }
   console.log("PASS redirects, 404, Bridge metadata and permissions");
 }
 
 async function layout() {
   const samples = [
+    "/josh",
+    "/research",
+    "/about",
     "/",
     "/services",
     "/pricing",
@@ -175,7 +194,18 @@ async function layout() {
     "/tools/roi",
     "/demos/maintenance",
   ];
-  const paths = ["/", "/services", "/contact", "/privacy", ...commercialRoutes];
+  const paths = [
+    "/",
+    "/josh",
+    "/research",
+    "/about",
+    "/portfolio",
+    "/work",
+    "/services",
+    "/contact",
+    "/privacy",
+    ...commercialRoutes,
+  ];
   for (const path of paths) {
     await resize(1440);
     await go(path);

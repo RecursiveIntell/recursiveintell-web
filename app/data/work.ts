@@ -23,7 +23,7 @@ export const workCases = [
     title: "Ares agent runtime",
     summary:
       "A Hermes-compatible agent workbench with managed runtime releases, rollback, and explicit evidence boundaries.",
-    maturity: "Active development / downstream Hermes distribution",
+    maturity: "Independent downstream Hermes distribution",
     problem:
       "A long-running agent needs a stable runtime, inspectable outcomes, and explicit control over its integrations.",
     built:
@@ -80,9 +80,9 @@ export const workCases = [
     built:
       "A receipted two-tier content-addressed cache pool stores one shared cold prefix plus per-agent hot shells, with explicit codecs, manifests, and baseline contracts.",
     evidence:
-      "The current N=8 receipts report 40.50× versus an f32-raw baseline for the f32-radii profile and 76.54× for BlockLogU8-radii; the fp16-equivalent ratios are 20.25× and 38.27×.",
+      "The N=8 size receipts report 40.50× versus an f32-raw baseline for the f32-radii profile and 76.54× for BlockLogU8-radii; the fp16-equivalent ratios are 20.25× and 38.27×.",
     boundary:
-      "The current cache-aligned continuation check also degrades from 7.203125 oracle PPL to 24.234375 (+236.44%). N=8 PPL neutrality, framework-cache reduction, decode speedup, and production fitness are explicitly not claimed.",
+      "A separate aggregate continuation check loads reconstructed prefix K/V only and degrades from 7.203125 oracle PPL to 24.234375 (+236.44%). N=8 PPL neutrality, framework-cache reduction, decode speedup, and production fitness are explicitly not claimed.",
     source: "https://github.com/RecursiveIntell/proveKV",
     sourceLabel: "Inspect proveKV and its receipts",
   },

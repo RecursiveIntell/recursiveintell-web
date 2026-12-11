@@ -1,3 +1,4 @@
+import { PublicIdentity } from "./components/PublicIdentity";
 import { FrontDoor } from "./components/consulting/FrontDoor";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -14,15 +15,6 @@ export const metadata: Metadata = pageMetadata("/", {
   openGraph: { title: "AI you can look inside. | RecursiveIntell" },
 });
 
-const identity = {
-  "@context": "https://schema.org",
-  "@graph": [
-    { "@type": "WebSite", name: site.name, url: site.url, description: site.description },
-    { "@type": "Person", name: contact.name, jobTitle: contact.role, url: `${site.url}/josh`, email: contact.email, sameAs: ["https://github.com/RecursiveIntell", "https://x.com/RecursiveIntell"] },
-    { "@type": "Organization", name: site.name, url: site.url, founder: { "@type": "Person", name: contact.name } },
-  ],
-};
-
 const work = [
   { index: "01", type: "UPSTREAM / NVIDIA PAIR", title: "Make a trust change mean something.", body: "Notify peers only after a new endorsement is saved. Test what happens when the write fails or the endorsement already exists.", href: nvidiaContribution.pullRequest, action: `Merged PR #62 · ${nvidiaContribution.dateLabel}` },
   { index: "02", type: "RUNTIME / ARES", title: "Keep a working release within reach.", body: "Separate the active agent runtime from the development checkout, so a candidate can be staged before the selected release changes.", href: "/work/ares-runtime-case", action: "Read the runtime case study" },
@@ -36,7 +28,7 @@ function Arrow({ external = false }: { external?: boolean }) {
 export default function Home() {
   return (
     <main className="studio-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(identity) }} />
+      <PublicIdentity page="/" />
       <StudioHeader />
       <div className={styles.home}>
         <section className={`${styles.shell} ${styles.hero}`} aria-labelledby="home-title">

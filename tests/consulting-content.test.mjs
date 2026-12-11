@@ -202,3 +202,64 @@ test("project summary treats all input as text, with a copy-only path for long l
     null,
   );
 });
+
+test("Josh, the studio, and each service share stable and visible public identities", () => {
+  const data = (route) =>
+    JSON.parse(
+      html(route).match(
+        /<script type="application\/ld\+json">(.+?)<\/script>/s,
+      )[1],
+    );
+  const root = data("/")["@graph"];
+  const org = root.find((node) => node["@type"] === "Organization");
+  const person = root.find((node) => node["@type"] === "Person");
+  const website = root.find((node) => node["@type"] === "WebSite");
+  assert.equal(org.founder["@id"], person["@id"]);
+  assert.equal(website.publisher["@id"], org["@id"]);
+  assert.equal(person.name, contact.name);
+  assert.equal(person.url, site.url + "/josh");
+  for (const profile of person.sameAs) {
+    assert.ok(html("/josh").includes('href="' + profile + '"'));
+  }
+  for (const [path, type, entity] of [
+    ["/josh", "ProfilePage", person],
+    ["/about", "AboutPage", org],
+  ]) {
+    const page = data(path)["@graph"].find((node) => node["@type"] === type);
+    assert.equal(page.url, site.url + path);
+    assert.deepEqual(page.mainEntity, entity);
+  }
+  for (const service of services) {
+    const record = data("/services/" + service.slug);
+    assert.equal(record.provider["@id"], org["@id"]);
+    assert.equal(record.name, service.name);
+  }
+});
+
+test("research links use the public inventory and keep measurement limits visible", () => {
+  const research = html("/research");
+  const inventory = JSON.parse(
+    readFileSync("app/data/public-repositories.json", "utf8"),
+  );
+  const urls = inventory.repositories.map((repo) => repo.url);
+  unique(urls);
+  assert.equal(urls.length, inventory.total_public_repositories);
+  const portfolio = html("/portfolio");
+  for (const repo of inventory.repositories) {
+    assert.equal(repo.url, "https://github.com/RecursiveIntell/" + repo.name);
+    assert.ok(portfolio.includes('href="' + repo.url + '"'));
+  }
+  for (const [, url] of research.matchAll(
+    /href="(https:\/\/github.com\/RecursiveIntell\/[^"/]+)\b/g,
+  )) {
+    assert.ok(urls.includes(url), url);
+  }
+  assert.match(research, /39\.52 characters per second/);
+  assert.match(research, /7\.203125 oracle PPL to 24\.234375/);
+  assert.match(research, /one combined sequence/);
+  assert.match(html("/josh"), /href="\/research"/);
+  assert.equal(
+    sitemap().some((item) => item.url === site.url + "/research"),
+    !preview,
+  );
+});
