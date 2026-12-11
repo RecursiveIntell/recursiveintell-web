@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { pageMetadata } from "../lib/page-metadata";
 import type { Metadata } from "next";
 import { StudioHeader, StudioFooter } from "../components/StudioChrome";
@@ -19,6 +20,7 @@ export default function Contact() {
         accent="working on?"
         body="A role, a project, or a difficult engineering question. A short description is enough to start a useful conversation."
       />
+      <div className="studio-shell biz-actions"><Link className="studio-button primary" href="/contact/project">Prepare a project inquiry →</Link><a href={contact.textHref}>Text Josh ↗</a></div>
       <section className="studio-shell studio-contact-grid">
         <a className="studio-contact-option" href={contact.careerHref}>
           <span>01 / HIRING</span>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { contact, businessNavigation } from "../config/site";
+import { contact, businessNavigation, navigationGroups } from "../config/site";
 import { BrandMark } from "./BrandMark";
 
 const systemLinks = [
@@ -18,20 +18,43 @@ const systemLinks = [
 export function StudioHeader() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const [group, setGroup] = useState("");
+  const trigger = useRef<HTMLButtonElement | null>(null);
   const button = useRef<HTMLButtonElement>(null);
   const nav = useRef<HTMLElement>(null);
+  function dismiss() {
+    setOpen(false);
+    setGroup("");
+  }
   useEffect(() => {
-    if (!open) return;
-    nav.current?.querySelector<HTMLAnchorElement>("a")?.focus();
-    const close = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOpen(false);
+    if (open) nav.current?.querySelector("a")?.focus();
+  }, [open]);
+  useEffect(() => {
+    if (!open && !group) return;
+    function outside(e: Event) {
+      const target = e.target as Node;
+      if (!nav.current?.contains(target) && !button.current?.contains(target))
+        dismiss();
+    }
+    function escape(e: KeyboardEvent) {
+      if (e.key !== "Escape") return;
+      if (group) {
+        setGroup("");
+        trigger.current?.focus();
+      } else {
+        dismiss();
         button.current?.focus();
       }
+    }
+    document.addEventListener("keydown", escape);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    return () => {
+      document.removeEventListener("keydown", escape);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
     };
-    window.addEventListener("keydown", close);
-    return () => window.removeEventListener("keydown", close);
-  }, [open]);
+  }, [open, group]);
   const isSystem = systemLinks.some(([href]) => href === path);
   return (
     <>
@@ -56,7 +79,7 @@ export function StudioHeader() {
             className="studio-menu"
             aria-controls="studio-navigation"
             aria-expanded={open}
-            onClick={() => setOpen(!open)}
+            onClick={() => (open ? dismiss() : setOpen(true))}
             type="button"
           >
             {open ? "Close −" : "Menu +"}
@@ -68,11 +91,7 @@ export function StudioHeader() {
             aria-label="Primary navigation"
           >
             {businessNavigation.map((item) => {
-              const active =
-                path === item.href ||
-                (item.href === "/work" && path.startsWith("/work/")) ||
-                (item.href === "/systems" && isSystem) ||
-                (item.href === "/about" && path === "/josh");
+              const active = path.startsWith(item.href + "/");
               return (
                 <Link
                   key={item.href}
@@ -80,16 +99,64 @@ export function StudioHeader() {
                   aria-current={
                     path === item.href ? "page" : active ? "true" : undefined
                   }
-                  onClick={() => setOpen(false)}
+                  onClick={dismiss}
                 >
                   {item.label}
                 </Link>
               );
             })}
+            {navigationGroups.map(({ label, links }) => {
+              const expanded = group === label;
+              const containsPage = links.some(
+                ([href]) => path === href || path.startsWith(href + "/"),
+              );
+              return (
+                <div
+                  className="studio-group"
+                  key={label}
+                  onBlur={(event) => {
+                    if (
+                      expanded &&
+                      !event.currentTarget.contains(event.relatedTarget)
+                    )
+                      setGroup("");
+                  }}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={expanded}
+                    aria-controls={label + "-links"}
+                    data-current={
+                      containsPage || (label === "Engineering" && isSystem)
+                    }
+                    onClick={(event) => {
+                      trigger.current = event.currentTarget;
+                      setGroup(expanded ? "" : label);
+                    }}
+                  >
+                    {label}
+                    <span aria-hidden="true">{expanded ? "−" : "+"}</span>
+                  </button>
+                  <div id={label + "-links"} hidden={!expanded}>
+                    {links.map(([href, name]) => (
+                      <Link
+                        href={href}
+                        key={href}
+                        aria-current={path === href ? "page" : undefined}
+                        onClick={dismiss}
+                      >
+                        {name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
             <Link
+              aria-current={path === "/contact" ? "page" : undefined}
               href="/contact"
               className="studio-nav-contact"
-              onClick={() => setOpen(false)}
+              onClick={dismiss}
             >
               Let’s talk <span>↗</span>
             </Link>
@@ -146,12 +213,19 @@ export function StudioFooter() {
             <Link href="/systems">Architecture map</Link>
             <Link href="/portfolio">Repository library</Link>
             <Link href="/workshop">Circuit Workshop</Link>
-            <Link href="/bridge">Private Bridge</Link>
+
             <Link href="/mnemes">Mnemes</Link>
             <Link href="/doctrine">Engineering approach</Link>
           </div>
           <div>
             <small>WORK TOGETHER</small>
+            <Link href="/contact/project">Start a project</Link>
+            <Link href="/pricing">Pricing & support</Link>
+            <Link href="/industries">Industries</Link>
+            <Link href="/locations/north-alabama">North Alabama</Link>
+            <Link href="/demos">Interactive demos</Link>
+            <Link href="/tools">Free tools</Link>
+            <Link href="/guides">Guides</Link>
             <Link href="/josh">Meet Josh</Link>
             <Link href="/services">Services + consulting</Link>
             <a href={contact.careerHref}>Engineering roles</a>

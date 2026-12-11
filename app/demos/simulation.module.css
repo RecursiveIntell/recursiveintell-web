@@ -1,0 +1,188 @@
+.sim {
+  --inset: clamp(1rem, 3vw, 2.5rem);
+  border: 1px solid var(--studio-control-line);
+  background: var(--studio-paper);
+  overflow-wrap: anywhere;
+}
+
+.sim > header {
+  display: flex;
+  gap: 0.8rem 2rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem var(--inset);
+  border-bottom: 1px solid var(--studio-line);
+  background: var(--studio-white);
+}
+
+.sim > header p {
+  color: var(--studio-accent);
+  font: 500 0.84rem/1.7 var(--mono);
+  max-width: 64ch;
+  margin: 0;
+}
+
+.sim > :global(.biz-form) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem 2rem;
+  padding: 1.25rem var(--inset);
+}
+
+.sim > :global(.biz-form) label {
+  flex: 1 1 22rem;
+  max-width: 34rem;
+  min-width: 0;
+}
+
+.sim > :global(.biz-form) p {
+  font-size: 0.875rem;
+  margin: 0 0 0.6rem;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  border-top: 1px solid var(--studio-line);
+  counter-reset: step;
+}
+
+.step {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  padding: var(--inset);
+  gap: 1.1rem;
+}
+
+.step + .step {
+  border-left: 1px solid var(--studio-line);
+  background: var(--studio-white);
+}
+
+.workspace .step h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.1vw, 1.9rem);
+  letter-spacing: -0.035em;
+}
+
+.step h2::before {
+  counter-increment: step;
+  content: counter(step, decimal-leading-zero);
+  display: inline-block;
+  margin-inline-end: 1em;
+  color: var(--studio-accent);
+  font: 500 0.8rem var(--mono);
+  vertical-align: middle;
+}
+
+.step blockquote {
+  margin: 0.4rem 0;
+  border-inline-start: 2px solid var(--studio-accent);
+  padding-inline-start: 1rem;
+  font: 1.25rem/1.5 var(--serif);
+}
+
+.workspace .step p {
+  margin: 0;
+}
+
+.sim label {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+.sim :is(select, input, textarea) {
+  width: 100%;
+  min-width: 0;
+  font-size: 1rem;
+}
+
+.sim textarea {
+  padding: 1rem;
+  line-height: 1.5;
+  border: 1px solid var(--studio-control-line);
+  color: var(--studio-ink);
+  background: var(--studio-paper);
+  resize: vertical;
+}
+
+.step :global(.biz-form) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.sim button {
+  cursor: pointer;
+  min-height: 44px;
+  white-space: normal;
+  padding: 0.75rem 1rem;
+  font: 550 0.9rem/1.4 var(--sans);
+  justify-content: center;
+}
+
+.sim button:not(:global(.primary)) {
+  border: 1px solid var(--studio-control-line);
+  color: var(--studio-ink);
+}
+
+.sim button:enabled:hover {
+  border-color: var(--studio-accent);
+}
+
+.sim button:disabled,
+.sim button:disabled:hover {
+  cursor: not-allowed;
+  opacity: 1;
+  background: var(--studio-paper);
+  border: 1px dashed var(--studio-line);
+  color: var(--studio-muted);
+  transform: none;
+}
+
+.log {
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--studio-line);
+}
+
+.workspace .log h3 {
+  font: 500 0.85rem var(--mono);
+  color: var(--studio-accent);
+  margin: 0 0 0.6rem;
+}
+
+.step ol {
+  padding-inline-start: 1.5rem;
+  margin: 0;
+  list-style: decimal-leading-zero;
+}
+
+.step li {
+  padding: 0.4rem 0 0.4rem 0.6rem;
+}
+
+.step li::marker {
+  color: var(--studio-accent);
+  font: 0.8rem var(--mono);
+}
+
+.sum {
+  color: var(--studio-accent);
+  font: 500 clamp(1.1rem, 2vw, 1.5rem)/1.5 var(--mono);
+}
+
+@media (max-width: 880px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .step + .step {
+    border-left: none;
+    border-top: 1px solid var(--studio-line);
+  }
+}
