@@ -32,6 +32,9 @@ export default function Work() {
         </div>
         <SelectedProjects all />
         <div className="studio-section-tail">
+          <Link className="studio-text-link" href="/work/green-tests-still-blocked">Engineering note: Green Tests, Still Blocked →</Link>
+        </div>
+        <div className="studio-section-tail">
           <Link className="studio-text-link" href="/research">Explore the experiments and their limits →</Link>
         </div>
       </section>
