@@ -1,0 +1,9 @@
+Status review | Historical record, redacted extract and disposition
+
+Captured output, selected text: “running now”
+Fixture state: work claimed; no start time.
+Targeted suite: passed.
+Probe behavior: printed the classification; did not fail an assertion.
+Review disposition: hold for a correction. Expected wording: “waiting to start”.
+
+Sources: archived terminal output and check card. Test totals and internal references are withheld.

@@ -1,0 +1,10 @@
+Upgrade and migration | Historical records, redacted observations
+
+Wheel metadata: older version field matched newer version field; literal value withheld.
+Clean install: native executable ran successfully in the smoke test.
+Ordinary upgrade: native module remained absent with both installers tested.
+Forced reinstall: native module was present.
+
+Archived-data check: migrated copies passed reference grading. The manifest records unchanged tree digests for the originals. The unmigrated comparison did not pass. A separate check found that the older build reported errors on a migrated specimen despite returning a successful exit status.
+
+Sources: wheel metadata, installer output, archive manifest, and check output. Sample sizes and diagnostic totals are withheld. This was not the release gate or an exhaustive downgrade test.
