@@ -16,6 +16,7 @@ const routes = [
   "/workshop",
   "/work/ares-runtime-case",
   "/work/ares-approval-case",
+  "/work/green-tests-still-blocked",
   "/contact",
   "/about",
   "/privacy",
