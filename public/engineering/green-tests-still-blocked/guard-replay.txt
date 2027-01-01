@@ -1,0 +1,9 @@
+Landing guard | Separate local replay, redacted observations
+
+Late hold: refused; original ref unchanged.
+Hold cleared, stale review: refused; original ref unchanged.
+Current review and matching inputs: exact tested revision landed.
+
+The local suite also witnessed a competing board writer blocked during the update and refusal when a competing Git update changed the expected ref. Process-death tests covered immediately before and after the native ref update.
+
+Sources: disposable replay output and test log. This is not a live UI test, a production rollout, or a host power-loss witness.

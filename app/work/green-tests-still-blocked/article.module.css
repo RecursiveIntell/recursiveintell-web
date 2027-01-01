@@ -1,49 +1,14 @@
-.article {
-  max-width: 56rem;
-  padding-block: clamp(2rem, 7vw, 6rem);
-  line-height: 1.7;
-  overflow-wrap: anywhere;
-}
-
-.article header,
-.article section {
-  margin-top: 2rem;
-}
-
-.article h1 {
-  font-size: clamp(2.25rem, 7vw, 4.5rem);
-  line-height: 1.06;
-  letter-spacing: -0.045em;
-}
-
-.article h2 {
-  font-size: clamp(1.45rem, 4vw, 2rem);
-  line-height: 1.2;
-}
-
-.article p {
-  margin-block: 1rem;
-}
-
-.lead {
-  font-size: 1.25rem;
-}
-
-.article table {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: fixed;
-  margin-block: 1.5rem;
-}
-
-.article th,
-.article td {
-  border-bottom: 1px solid currentColor;
-  padding: 0.75rem clamp(0.3rem, 2vw, 0.9rem);
-  text-align: start;
-  vertical-align: top;
-}
-
-.article th:first-child {
-  width: 38%;
-}
+.article { max-width: 56rem; padding-block: clamp(2rem,7vw,6rem); line-height: 1.7; overflow-wrap: anywhere; }
+.article header, .article section { margin-top: 2rem; }
+.article h1 { font-size: clamp(2.35rem,7vw,4.5rem); line-height: 1.06; letter-spacing: -.045em; margin-bottom: 1.1rem; }
+.article h2 { font-size: clamp(1.45rem,4vw,2rem); line-height: 1.2; }
+.article p { margin-block: 1rem; }
+.article section:first-of-type > p:first-child { font-size: clamp(1.12rem,3vw,1.28rem); }
+.hero img { display: block; width: 100%; height: auto; border-radius: 1rem; }
+.article figcaption, .kicker { font-size: .88rem; opacity: .85; margin-top: .55rem; }
+.receipt { display: inline-block; border: 1px solid currentColor; padding: .4rem .8rem; border-radius: .5rem; text-underline-offset: .2em; }
+.timeline ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .65rem; list-style: none; padding: .85rem; margin: 0; border: 1px solid currentColor; border-radius: .75rem; font-size: clamp(.83rem,2.75vw,1rem); }
+.timeline li { border-top: 3px solid #90dbb1; padding-top: .45rem; }
+.timeline li:nth-child(2) { border-color: #efba69; }
+.timeline li:nth-child(3) { border-color: #e7a597; }
+.note { margin-top: 2rem; padding-top: .6rem; border-top: 1px solid currentColor; }

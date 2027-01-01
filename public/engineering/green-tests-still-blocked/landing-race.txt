@@ -1,0 +1,8 @@
+Landing order | Historical records, redacted sequence
+
+Checker started (execution record).
+Operator posted a hold after the checker started (message ledger).
+Integration ref advanced after the hold (Git reflog).
+Checker reported the landing (message ledger).
+
+The archived command serialized Git writes but did not reread hold state or compare a reviewed card revision under that lock. Wall clocks, elapsed times, message contents and source identifiers are withheld.

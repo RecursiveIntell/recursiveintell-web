@@ -1,12 +1,62 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { StudioHeader, StudioFooter } from "../../components/StudioChrome";
 import { pageMetadata } from "../../lib/page-metadata";
 import styles from "./article.module.css";
 
+const assetRoot = "/engineering/green-tests-still-blocked";
+const sections: [string, string[], string, string][] = [
+  [
+    "",
+    [
+      "The status panel said the job was “running now.” It hadn’t started. The scheduler had assigned the work, but there was no start time. If I’m deciding whether to intervene, those are different signals: “running now” tells me to wait for a result; “waiting to start” tells me the work hasn’t begun.",
+      "The patch’s targeted suite had passed. A reviewer tried a claimed-but-not-started job and held the patch for a correction. The probe didn’t fail an assertion. It printed the wrong label. The green suite and the wrong answer were both real."
+    ],
+    "queued-run",
+    "Read the status-review receipt"
+  ],
+  [
+    "The clean-install smoke test passed. The upgrade left the old code in place.",
+    [
+      "The clean-install smoke test ran the native executable successfully. Then the reviewer started where an existing user would: with the old build installed. Both packages declared the same version, and the ordinary upgrade left the new native module absent. A forced reinstall put it in place.",
+      "The data migration was a different check. Migrated copies passed reference grading; the unmigrated comparison did not. The recorded tree digests for the originals stayed unchanged. An older build reported errors on a migrated specimen despite returning a successful exit status. That result does not establish general compatibility or irreversibility. This was not the release gate."
+    ],
+    "package-and-migration",
+    "Read the upgrade and migration receipt"
+  ],
+  [
+    "Helpful hints still pointed to the wrong code.",
+    [
+      "I’d already seen examples while developing a tool that points readers to relevant code. That made my own scores a poor basis for deciding whether to promote it. The review rule called for useful suggestions and rejected wrong pointers, even if the rest of the results looked good.",
+      "The assigned reviewers rated most suggestions useful or relevant. They flagged the same misleading pointer, so the candidate didn’t pass. Separate assignments don’t prove the reviewers were isolated from each other."
+    ],
+    "review-gate",
+    "Read the review-gate receipt"
+  ],
+  [
+    "The hold came first. The change landed anyway.",
+    [
+      "The checker had already started when I posted a hold. The integration ref, Git’s pointer to the accepted revision, still moved afterward. The execution record, message ledger and Git reflog put those events in that order.",
+      "The landing command took a Git lock, but it didn’t recheck the hold inside that lock. The lock answered “who gets to update Git first?” It didn’t answer “is this change still allowed to land?”"
+    ],
+    "landing-race",
+    "Read the landing-order receipt"
+  ],
+  [
+    "What changed in the replay",
+    [
+      "I designed the guard to check the current hold and card revision under the board lock, then update Git only if the old ref still matches. The point is to make the hold and the landing decision share a lock, not just to refresh the chat context.",
+      "On a copied board and disposable Git repository, a late hold left the ref unchanged. Clearing the hold didn’t revive a stale review. A fresh review landed the exact tested candidate. Those are local replay results, not evidence of a production rollout."
+    ],
+    "guard-replay",
+    "Read the local replay receipt"
+  ]
+];
+
 export const metadata: Metadata = pageMetadata("/work/green-tests-still-blocked", {
   title: "Green Tests, Still Blocked",
-  description: "Acceptance tests for the gap between a green check and a safe landing.",
+  description: "What a passing test suite missed, what an upgrade left behind, and what happened when a hold arrived mid-run.",
   alternates: { canonical: "/work/green-tests-still-blocked" },
 });
 
@@ -17,26 +67,29 @@ export default function GreenTestsStillBlocked() {
       <article className={`studio-shell ${styles.article}`}>
         <Link className="studio-text-link" href="/work">← Selected Work</Link>
         <header>
-          <p>Illustrative engineering note</p>
+          <p className={styles.kicker}>Engineering note · Redacted incident account</p>
           <h1>Green Tests, Still Blocked</h1>
-          <p className={styles.lead}>A green test answers the question the test asked. It doesn&#x27;t decide whether a change should ship.</p>
         </header>
-        <p>These are generalized engineering lessons from private checks, not a public incident reconstruction. The underlying records are not included, and the examples below are acceptance-test recipes, not independent reproductions or rollout claims.</p>
-        <table>
-          <thead><tr><th scope="col">What a test might verify (illustrative)</th><th scope="col">What to test next</th></tr></thead>
-          <tbody>
-                <tr><th scope="row">The status panel correctly reports work in progress.</th><td>A job that has been claimed but hasn&#x27;t started is shown as waiting. Test the transition, not just the steady state.</td></tr>
-                <tr><th scope="row">The new package works on a clean install.</th><td>The normal upgrade replaces the previous build. Install the predecessor first, then verify which code the upgraded environment actually runs.</td></tr>
-                <tr><th scope="row">Copied data works after migration.</th><td>The original data stayed untouched, and downgrade behavior is known. Test it on a copy before promising reversibility.</td></tr>
-                <tr><th scope="row">An automated suggestion is relevant to the task.</th><td>Its pointer leads to the right place. Define disqualifying errors in advance, and don&#x27;t count examples seen during development as independent evidence.</td></tr>
-                <tr><th scope="row">The checker held a lock while updating Git.</th><td>The lock also covers the decision to land. Serializing Git writers doesn&#x27;t make a separate hold check current.</td></tr>
-          </tbody>
-        </table>
-        <section>
-          <h2>Try the landing test in a disposable repo</h2>
-          <p>Record the reviewed card revision, tested commit, and old integration ref. Write a hold through the operator interface before the ref moves. Attempt the landing and assert that the ref is <strong>unchanged</strong>, not just that an error appeared. Clear the hold, review the new card revision, and check that the exact tested commit lands. Repeat with a stale card and a moved base; each should refuse independently.</p>
-          <p>The design to test: synchronize the hold writer and the landing decision. Under that boundary, read current authority and check the reviewed revision; then update the ref only if its old value still matches. Keep the test result separate from deployment status.</p>
-        </section>
+        <figure className={styles.hero}>
+          <Image src={`${assetRoot}/green-tests-hero.webp`} alt="A green rail signal beside an amber barrier lowered across the track" width={1600} height={900} sizes="(max-width: 920px) 96vw, 850px" priority />
+          <figcaption>Editorial illustration, not incident evidence.</figcaption>
+        </figure>
+        {sections.map(([heading, paragraphs, receipt, label]) => (
+          <section key={receipt}>
+            {heading && <h2>{heading}</h2>}
+            {receipt === "landing-race" && (
+              <figure className={styles.timeline}>
+                <ol aria-label="Observed event order">
+                  <li>Checker started</li><li>Hold posted</li><li>Ref moved</li>
+                </ol>
+                <figcaption>Event order, not to scale.</figcaption>
+              </figure>
+            )}
+            {paragraphs.map((text) => <p key={text}>{text}</p>)}
+            <a className={styles.receipt} href={`${assetRoot}/${receipt}.txt`}>{label} ↗</a>
+          </section>
+        ))}
+        <footer className={styles.note}><p><strong>Evidence boundary:</strong> The linked receipts are redacted excerpts and summaries of internal records, not full logs or independent replications. The landing-guard replay is a separate local experiment. Counts, timing, identities and source identifiers are withheld.</p></footer>
       </article>
       <StudioFooter />
     </main>

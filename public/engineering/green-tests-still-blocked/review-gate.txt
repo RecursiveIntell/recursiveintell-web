@@ -1,0 +1,7 @@
+Code-location hints | Historical records, redacted recount
+
+Prescoring rule: useful or relevant hints must meet a threshold; a misleading pointer blocks promotion. An adversarial check was also required.
+Reviewer outcome: most hints were useful or relevant. Assigned reviewers reported the same misleading pointer.
+Decision under the stated rule: fail.
+
+Sources: the recorded rule and the score files. Reviewer count, sample size, threshold, exact scores, and pointer identity are withheld. Reviewer isolation is not established.
